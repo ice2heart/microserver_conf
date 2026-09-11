@@ -127,6 +127,11 @@
         description: smb shares (Mount, Downloads)
         server: local
         container: samba
+    - NFS:
+        icon: mdi-nas
+        description: nfs share (anonymous, /data)
+        server: local
+        container: nfs-server
 
 - Infrastructure:
     - Traefik:

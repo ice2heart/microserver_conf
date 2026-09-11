@@ -18,3 +18,16 @@ services:
       SAMBA_VOLUME_CONFIG_downloads: "[Downloads]; path=/data; guest ok = yes; read only = no; browseable = yes; force user = ice"
     volumes:
       - "./downloads:/data"
+
+  nfs-server:
+    image: sharedvolume/nfs-server
+    container_name: nfs-server
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "2049:2049/tcp"
+      - "20048:20048/tcp"
+    environment:
+      SHARED_DIRECTORY: "/data"
+    volumes:
+      - "./downloads:/data"
