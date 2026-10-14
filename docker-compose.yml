@@ -25,6 +25,8 @@ include:
     project_directory: .
   - path: compose/db.yml
     project_directory: .
+  - path: compose/seafile.yml
+    project_directory: .
   - path: compose/kiwix.yml
     project_directory: .
   - path: compose/music.yml

@@ -116,6 +116,12 @@
         description: file browser
         server: local
         container: copyparty
+    - Seafile:
+        icon: seafile.svg
+        href: https://seafile.microserver
+        description: file sync & share
+        server: local
+        container: seafile
     - SFTPGo:
         icon: mdi-nas
         href: https://minioadmin.microserver
