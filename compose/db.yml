@@ -1,5 +1,5 @@
 # backing stores (databases, caches) live here, off the proxy network.
-# paperless-ngx's postgres + redis, seafile's mariadb + redis.
+# paperless-ngx's postgres + redis, nextcloud's postgres + redis.
 services:
   paperless-redis:
     image: redis:7-alpine
@@ -28,39 +28,38 @@ services:
     networks:
       - paperless
 
-  seafile-db:
-    image: mariadb:10.11
-    container_name: seafile-db
+  nextcloud-db:
+    image: postgres:16-alpine
+    container_name: nextcloud-db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${SEAFILE_DB_ROOT_PASSWORD}
-      MYSQL_LOG_CONSOLE: "true"
-      MARIADB_AUTO_UPGRADE: "1"
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: ${NEXTCLOUD_DB_PASSWORD}
     volumes:
-      - "./data/seafile/db:/var/lib/mysql"
+      - "./data/nextcloud/pgdata:/var/lib/postgresql/data"
     healthcheck:
-      test: ["CMD", "/usr/local/bin/healthcheck.sh", "--connect", "--mariadbupgrade", "--innodb_initialized"]
-      interval: 20s
+      test: ["CMD-SHELL", "pg_isready -U nextcloud -d nextcloud"]
+      interval: 10s
       timeout: 5s
-      retries: 10
-      start_period: 30s
+      retries: 5
     networks:
-      - seafile
+      - nextcloud
 
-  seafile-redis:
+  nextcloud-redis:
     image: redis:7-alpine
-    container_name: seafile-redis
+    container_name: nextcloud-redis
     restart: unless-stopped
     command: ["/bin/sh", "-c", 'exec redis-server --requirepass "$$REDIS_PASSWORD" --save "" --appendonly no']
     environment:
-      REDIS_PASSWORD: ${SEAFILE_REDIS_PASSWORD}
+      REDIS_PASSWORD: ${NEXTCLOUD_REDIS_PASSWORD}
     networks:
-      - seafile
+      - nextcloud
 
 networks:
   paperless:
     name: torrentbox_paperless
     internal: true
-  seafile:
-    name: torrentbox_seafile
+  nextcloud:
+    name: torrentbox_nextcloud
     internal: true
