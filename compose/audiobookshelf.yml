@@ -1,0 +1,25 @@
+services:
+  # audiobooks & podcasts server — https://www.audiobookshelf.org
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:latest
+    container_name: audiobookshelf
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - "./downloads/audiobooks:/audiobooks"
+      - "./downloads/podcasts:/podcasts"
+      - "./data/audiobookshelf/config:/config"
+      - "./data/audiobookshelf/metadata:/metadata"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.audiobookshelf.rule=Host(`audiobooks.microserver`)"
+      - "traefik.http.routers.audiobookshelf.entrypoints=websecure"
+      - "traefik.http.services.audiobookshelf.loadbalancer.server.port=80"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    name: torrentbox_proxy

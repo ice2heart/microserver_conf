@@ -14,6 +14,7 @@ local [step-ca](https://smallstep.com/docs/step-ca/) ACME authority.
 | Paperless-ngx | https://paperless.microserver | document archive |
 | Kiwix | https://kiwix.microserver | offline wikipedia (ZIM archives) |
 | Navidrome | https://navidrome.microserver | music streaming |
+| Audiobookshelf | https://audiobooks.microserver | audiobooks & podcasts (`downloads/audiobooks`, `downloads/podcasts`) |
 | Beets | https://beets.microserver | music tagger / importer (see [docs/music-stack.md](docs/music-stack.md)) |
 | Lidarr | https://lidarr.microserver | music collection manager |
 | Sonarr | https://sonarr.microserver | tv collection manager |

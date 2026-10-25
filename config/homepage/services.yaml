@@ -39,6 +39,13 @@
         server: local
         container: beets-flask
 
+    - Audiobookshelf:
+        icon: audiobookshelf.svg
+        href: https://audiobooks.microserver
+        description: audiobooks & podcasts
+        server: local
+        container: audiobookshelf
+
 - Downloads:
     - qBittorrent:
         icon: qbittorrent.svg
