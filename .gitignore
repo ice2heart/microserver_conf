@@ -25,6 +25,8 @@ portainer/
 flood/
 var/
 copyparty/
+!config/copyparty/
+config/copyparty/copyparty.conf
 
 # homepage runtime files
 config/homepage/logs/
