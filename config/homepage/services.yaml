@@ -123,12 +123,6 @@
         description: file browser
         server: local
         container: copyparty
-    - Nextcloud:
-        icon: nextcloud.svg
-        href: https://box.microserver
-        description: file sync & share
-        server: local
-        container: nextcloud
     - SFTPGo:
         icon: mdi-nas
         href: https://minioadmin.microserver

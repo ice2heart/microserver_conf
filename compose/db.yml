@@ -1,5 +1,5 @@
 # backing stores (databases, caches) live here, off the proxy network.
-# paperless-ngx's postgres + redis, nextcloud's postgres + redis.
+# paperless-ngx's postgres + redis.
 services:
   paperless-redis:
     image: redis:7-alpine
@@ -28,38 +28,7 @@ services:
     networks:
       - paperless
 
-  nextcloud-db:
-    image: postgres:16-alpine
-    container_name: nextcloud-db
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: nextcloud
-      POSTGRES_USER: nextcloud
-      POSTGRES_PASSWORD: ${NEXTCLOUD_DB_PASSWORD}
-    volumes:
-      - "./data/nextcloud/pgdata:/var/lib/postgresql/data"
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U nextcloud -d nextcloud"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    networks:
-      - nextcloud
-
-  nextcloud-redis:
-    image: redis:7-alpine
-    container_name: nextcloud-redis
-    restart: unless-stopped
-    command: ["/bin/sh", "-c", 'exec redis-server --requirepass "$$REDIS_PASSWORD" --save "" --appendonly no']
-    environment:
-      REDIS_PASSWORD: ${NEXTCLOUD_REDIS_PASSWORD}
-    networks:
-      - nextcloud
-
 networks:
   paperless:
     name: torrentbox_paperless
-    internal: true
-  nextcloud:
-    name: torrentbox_nextcloud
     internal: true
